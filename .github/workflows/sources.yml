@@ -25,7 +25,11 @@ env:
 
 jobs:
   sources:
-    runs-on: ubuntu-latest
+    # Pinned rather than `ubuntu-latest`: setup-python publishes 3.9.16 (below)
+    # for 20.04, 22.04 and 24.04 only, so the move of `ubuntu-latest` to 26.04
+    # failed every run from 2026-10-27 and froze the mirror at 2.4.1 for six
+    # weeks, with every vehicle released since missing from the catalogue.
+    runs-on: ubuntu-24.04
     timeout-minutes: 330
     strategy:
       fail-fast: false
@@ -85,8 +89,8 @@ jobs:
 
       # uncompyle6 3.8.0 does not run on a modern interpreter, and the patch
       # level matters too: its `xdis` dependency keys opcode tables by exact
-      # version. 3.9.16 is the newest release xdis 6.0.5 has a table for that
-      # the runner image still ships.
+      # version. 3.9.16 is the newest release xdis 6.0.5 has a table for, and
+      # it exists for the runner image pinned above.
       - uses: actions/setup-python@v5
         with:
           python-version: "3.9.16"
